@@ -209,9 +209,10 @@ if (!$sent) {
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=UTF-8',
     ];
-    $sent = @mail($recipient, encodeHeader($subject), $body, implode("\r\n", $headers), '-f' . $from);
+    $sent = function_exists('mail')
+        && @mail($recipient, encodeHeader($subject), $body, implode("\r\n", $headers), '-f' . $from);
     if (!$sent) {
-        $detail = ($detail !== '' ? $detail . ' | ' : '') . 'PHP mail() returned false';
+        $detail = ($detail !== '' ? $detail . ' | ' : '') . 'PHP mail() is unavailable or returned false';
         logProblem('mail() failed: ' . $detail);
     }
 }
