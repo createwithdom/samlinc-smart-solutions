@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://samlincsmartsolutions.co.ke/sitemap.xml
