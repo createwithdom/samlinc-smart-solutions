@@ -1,0 +1,101 @@
+SAMLINC SMART SOLUTIONS WEBSITE  (version 3)
+==========================================================================
+
+WHAT'S NEW IN THIS VERSION
+- Much larger, easier-to-read text (18px body, bigger headings and buttons).
+- Five product pop-ups (phones, accessories, electronics, solar, essentials).
+  Each explains what to ask about, how to choose, what to check before paying,
+  and how to buy, with WhatsApp / call / message buttons.
+- "Pay your way" section explaining cash vs pay as you go, with the questions a
+  buyer should ask before signing an instalment plan.
+- Shop-smart tools: a phone spec guide and a solar power calculator.
+- Tech-words glossary and an 11-question FAQ (also feeds Google search results).
+- Mobile call / WhatsApp bar, cleaner form (sends without reloading the page).
+
+WHAT'S NEW IN VERSION 3
+- Illustrated images on the five product tiles, in each pop-up, and a shop-front
+  picture beside "Visit our shop". To use REAL PHOTOS instead: upload a photo
+  (JPG, about 1200x900) to assets/img/ and change the src in index.html, e.g.
+  assets/img/shop.svg becomes assets/img/shop.jpg. Search index.html for "assets/img/".
+- Hero now moves continuously (sun glow, lake shimmer, chat bubbles, circuit
+  pulses, solar glint) and types rotating phrases. Edit the phrases in js/main.js
+  (the "phrases" list). Visitors who prefer reduced motion see it still.
+- Blog link in the header, footer and a band above the contact section. The address
+  is https://samlincsmartsolutions.co.ke/blog (search index.html for "/blog").
+- Logo and the copyright name go to the home page; "Back to top" scrolls to the top.
+- Contact form fixed and hardened (see below). If sending ever fails, visitors get a
+  ready-made WhatsApp message so the enquiry is not lost.
+
+CONTACT FORM: IF EMAILS STILL DO NOT ARRIVE
+1. Open contact-config.php in cPanel File Manager (Edit).
+2. Set 'enabled' => true and type the password of info@ mailbox in 'password'.
+   Host is normally mail.yourdomain; 465 + 'ssl' is the usual setting.
+   (cPanel > Email Accounts > Connect Devices shows the exact values.)
+3. Send a test. If it fails, set 'debug' => true: the page then shows the reason.
+   A file called contact-errors.log is also written next to contact.php.
+4. cPanel > Email Routing: if your email is hosted elsewhere (Google, Zoho), set it
+   to "Remote Mail Exchanger", otherwise mail sent to your own domain is swallowed.
+5. The site now uses the domain samlincsmartsolutions.co.ke everywhere, including the
+   email address info@samlincsmartsolutions.co.ke. Make sure that mailbox exists in cPanel.
+
+GOOGLE TAG (TRACKING)
+The Google tag GTM-PXMTNZQH sits right after <head> on every page (index.html and
+privacy-policy.html). Keep exactly one per page. If you add a new page, copy the block
+marked "Google tag" from index.html into it.
+
+FILES
+- index.html            The whole website (all text lives here)
+- css/style.css         Colours (top of file), fonts, layout
+- js/main.js            Pop-ups, tools, menu, form behaviour
+- contact.php           Emails enquiries (settings in contact-config.php)
+- contact-config.php    Recipient email and optional SMTP login (keep private)
+- assets/img/           Illustrations (swap for real photos when you have them)
+- privacy-policy.html   Privacy notice
+- assets/               Logo files and favicon
+- .htaccess, robots.txt, sitemap.xml
+
+UPLOAD TO CPANEL (replaces the old version)
+1. cPanel > File Manager > open the document root (public_html, or the addon
+   domain's folder).
+2. Download a backup of the current files first.
+3. Upload this ZIP into that folder, right-click > Extract, and allow overwriting.
+   The css, js and assets folders and index.html, contact.php etc. must sit
+   directly in the document root (no extra folder).
+4. Hard refresh the site (Ctrl+Shift+R, or clear the phone browser cache).
+   If you still see the old design, cPanel may be caching: wait a few minutes.
+
+PLEASE CHECK THESE FACTS (the site avoids guessing them)
+1. The "What you can ask us about" lists in the five pop-ups are examples.
+   Remove anything the shop does not stock. In index.html search for
+   class="chips" to find them.
+2. Pay-as-you-go: the site says "selected products, subject to eligibility and
+   terms". The steps in "How pay as you go usually works" are general. Edit them
+   to match the real process, deposit and documents (search "payg").
+3. Opening hours and exact shop address are not shown. Add them in the
+   "Visit our shop in Kisumu" block (search "Visit our shop").
+4. WhatsApp number: 0718 227 009. To change it, edit WA_NUMBER at the top of
+   js/main.js and the wa.me/254718227009 links in index.html.
+5. Prices are deliberately not shown (the FAQ explains why). Do not add prices
+   unless someone will keep them up to date.
+
+EDITING TIPS
+- Change wording: edit index.html in cPanel's editor.
+- Change colours: the :root block at the top of css/style.css.
+- Solar calculator appliances/wattages: the "appliances" list in js/main.js.
+- Phone guide specs: the "needs" list in js/main.js.
+- Change the enquiry email: $recipient in contact.php.
+
+EMAIL DELIVERY
+Form emails use PHP mail(). Create info@samlincsmartsolutions.co.ke in cPanel > Email
+Accounts, check cPanel > Email Deliverability (SPF/DKIM), then send a real test
+and check Inbox and Spam. If the host blocks mail(), switch to authenticated
+SMTP with PHPMailer (keep passwords in server-side PHP only).
+
+AFTER UPLOAD: TEST CHECKLIST
+[ ] Page looks right on a phone and a computer.
+[ ] Tap each of the 5 product cards: pop-up opens, close button and Esc work.
+[ ] Phone guide and solar calculator update when you tap/add.
+[ ] WhatsApp buttons open a chat to the right number with a ready message.
+[ ] Phone numbers open the dialler. Email link works.
+[ ] Send a real test message with the form and confirm it arrives.
+[ ] HTTPS works with no browser warning.
