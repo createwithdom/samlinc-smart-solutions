@@ -31,8 +31,8 @@ jobs:
           protocol: ftps
           port: 21
           server-dir: ./
-          # DRY RUN: only reports what would be uploaded. Changed to false once we have checked the report.
-          dry-run: true
+          # LIVE: changed files are uploaded to the server. Set to true to go back to report-only.
+          dry-run: false
           # Files that live in the repo but must never go to the live server
           exclude: |
             **/.git*
