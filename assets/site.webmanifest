@@ -1,0 +1,8 @@
+{
+  "name": "SAMLINC SMART SOLUTIONS",
+  "short_name": "SAMLINC",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#102c63"
+}
