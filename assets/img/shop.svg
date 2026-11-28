@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a5f"/><stop offset=".6" stop-color="#2a63c4"/><stop offset="1" stop-color="#f6d56c"/></linearGradient>
+<linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a21b"/><stop offset="1" stop-color="#0f2a5f"/></linearGradient></defs>
+<rect width="640" height="300" fill="url(#sky)"/><circle cx="520" cy="236" r="58" fill="#f6d56c"/>
+<rect y="236" width="640" height="64" fill="url(#lk)"/><g stroke="#f6d56c" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M470 250h100M490 262h60M80 256h90M60 272h50M540 280h40"/></g>
+<rect y="300" width="640" height="60" fill="#e9eef7"/>
+<rect x="150" y="150" width="340" height="150" fill="#fff"/><rect x="138" y="112" width="364" height="40" rx="6" fill="#0f2a5f"/>
+<text x="320" y="140" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="28" fill="#fff" letter-spacing="2">SAML<tspan fill="#f0c85a">INC</tspan></text>
+<g><rect x="150" y="152" width="34" height="34" fill="#0f2a5f"/><rect x="184" y="152" width="34" height="34" fill="#f0c85a"/><rect x="218" y="152" width="34" height="34" fill="#0f2a5f"/><rect x="252" y="152" width="34" height="34" fill="#f0c85a"/><rect x="286" y="152" width="34" height="34" fill="#0f2a5f"/><rect x="320" y="152" width="34" height="34" fill="#f0c85a"/><rect x="354" y="152" width="34" height="34" fill="#0f2a5f"/><rect x="388" y="152" width="34" height="34" fill="#f0c85a"/><rect x="422" y="152" width="34" height="34" fill="#0f2a5f"/><rect x="456" y="152" width="34" height="34" fill="#f0c85a"/></g>
+<rect x="172" y="212" width="130" height="88" rx="6" fill="#dfe9fb"/><rect x="198" y="226" width="26" height="46" rx="5" fill="#0f2a5f"/><rect x="204" y="262" width="14" height="4" rx="2" fill="#f0c85a"/><g transform="translate(244 244) skewY(-10)"><rect width="42" height="30" rx="3" fill="#1c4ea3" stroke="#f0c85a" stroke-width="2"/><path d="M14 0v30M28 0v30M0 15h42" stroke="#f0c85a" stroke-width="1.5"/></g>
+<rect x="326" y="206" width="64" height="94" rx="4" fill="#0f2a5f"/><circle cx="378" cy="258" r="4" fill="#f0c85a"/><rect x="336" y="216" width="44" height="30" rx="3" fill="#dfe9fb" opacity=".35"/>
+<rect x="410" y="212" width="66" height="88" rx="6" fill="#dfe9fb"/><circle cx="443" cy="244" r="14" fill="#f0c85a"/><path d="M428 264h30M434 274h18" stroke="#1c4ea3" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="320" cy="304" rx="190" ry="6" fill="#0f2a5f" opacity=".12"/></svg>
