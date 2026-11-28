@@ -1,101 +1,109 @@
-SAMLINC SMART SOLUTIONS WEBSITE  (version 3)
+SAMLINC SMART SOLUTIONS WEBSITE: DEPLOYMENT AND MAINTENANCE
 ==========================================================================
 
-WHAT'S NEW IN THIS VERSION
-- Much larger, easier-to-read text (18px body, bigger headings and buttons).
-- Five product pop-ups (phones, accessories, electronics, solar, essentials).
-  Each explains what to ask about, how to choose, what to check before paying,
-  and how to buy, with WhatsApp / call / message buttons.
-- "Pay your way" section explaining cash vs pay as you go, with the questions a
-  buyer should ask before signing an instalment plan.
-- Shop-smart tools: a phone spec guide and a solar power calculator.
-- Tech-words glossary and an 11-question FAQ (also feeds Google search results).
-- Mobile call / WhatsApp bar, cleaner form (sends without reloading the page).
+HOW A CHANGE GOES LIVE
+Changes are never uploaded by hand. They go through GitHub:
+1. Start from the latest main:      git switch main && git pull
+2. Make a branch:                   git switch -c fix/short-name
+3. Edit, then test locally:         php -S localhost:8081
+4. Save and push:                   git add <files> && git commit -m "..." && git push -u origin fix/short-name
+5. Open a pull request on GitHub (title + short description of what and why).
+6. Squash and merge. This starts the "Deploy to live site" workflow.
+7. Watch the Actions tab until the run is green, then check the live site.
+8. Tidy up:                         git switch main && git pull && git branch -d fix/short-name
 
-WHAT'S NEW IN VERSION 3
-- Illustrated images on the five product tiles, in each pop-up, and a shop-front
-  picture beside "Visit our shop". To use REAL PHOTOS instead: upload a photo
-  (JPG, about 1200x900) to assets/img/ and change the src in index.html, e.g.
-  assets/img/shop.svg becomes assets/img/shop.jpg. Search index.html for "assets/img/".
-- Hero now moves continuously (sun glow, lake shimmer, chat bubbles, circuit
-  pulses, solar glint) and types rotating phrases. Edit the phrases in js/main.js
-  (the "phrases" list). Visitors who prefer reduced motion see it still.
-- Blog link in the header, footer and a band above the contact section. The address
-  is https://samlincsmartsolutions.co.ke/blog (search index.html for "/blog").
-- Logo and the copyright name go to the home page; "Back to top" scrolls to the top.
-- Contact form fixed and hardened (see below). If sending ever fails, visitors get a
-  ready-made WhatsApp message so the enquiry is not lost.
+HOW THE DEPLOY WORKS
+- File: .github/workflows/deploy.yml (runs when main changes, or by hand from the
+  Actions tab with "Run workflow").
+- It connects to the web host over encrypted FTPS using a dedicated FTP account
+  that can only see this site's folder (not the other sites on the account).
+- The FTP server name, username and password are stored in the repository's
+  GitHub Secrets (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD). They are never in the code.
+- Only changed files are uploaded. The tool keeps a small record of what it
+  uploaded in .ftp-deploy-sync-state.json on the server (blocked from the web by
+  .htaccess). Files removed from the repository are removed from the server too,
+  but only files that the deploy itself put there.
+- Not uploaded (excluded in the workflow): .git*, .github/, docs/, README.md,
+  contact-config.sample.php, *.zip.
+- Never touched because they are not in the repository: the WordPress blog (blog/),
+  contact-config.php, .well-known/, cgi-bin/, .user.ini.
+- To make a run report-only, set "dry-run: true" in the workflow. It then lists what
+  would change and uploads nothing.
 
-CONTACT FORM: IF EMAILS STILL DO NOT ARRIVE
-1. Open contact-config.php in cPanel File Manager (Edit).
-2. Set 'enabled' => true and type the password of info@ mailbox in 'password'.
-   Host is normally mail.yourdomain; 465 + 'ssl' is the usual setting.
-   (cPanel > Email Accounts > Connect Devices shows the exact values.)
-3. Send a test. If it fails, set 'debug' => true: the page then shows the reason.
-   A file called contact-errors.log is also written next to contact.php.
-4. cPanel > Email Routing: if your email is hosted elsewhere (Google, Zoho), set it
-   to "Remote Mail Exchanger", otherwise mail sent to your own domain is swallowed.
-5. The site now uses the domain samlincsmartsolutions.co.ke everywhere, including the
-   email address info@samlincsmartsolutions.co.ke. Make sure that mailbox exists in cPanel.
+THINGS THAT LIVE ONLY ON THE SERVER (never in Git)
+- contact-config.php: the enquiry recipient and the mailbox login for sending.
+  Copy contact-config.sample.php to create it. Keep it private.
+- contact-errors.log: written by contact.php if sending fails.
+- The blog at /blog (WordPress, managed on its own).
+
+CONTACT FORM
+- contact.php checks the fields, blocks spam, then sends the enquiry to the business
+  mailbox. The page script gets a JSON reply, so the page does not reload.
+- This host switches off PHP's mail() function, so sending must go through the
+  mailbox login (SMTP). In contact-config.php set:
+    'enabled' => true
+    'host'    => the mail server name that matches the server's certificate
+    'port'    => 465 and 'secure' => 'ssl'  (or 587 and 'tls')
+    'username' => the business mailbox address, 'password' => its password
+  Special characters in the password: put a backslash before any ' or \ character.
+- If sending fails: visitors see a ready-made WhatsApp message so the enquiry is not
+  lost, and the reason is written to contact-errors.log next to contact.php.
+  Setting 'debug' => true shows the reason on the page (turn it off again afterwards).
+- Local testing: email will not send locally unless SMTP is configured; the WhatsApp
+  fallback appearing is expected.
 
 GOOGLE TAG (TRACKING)
 The Google tag GTM-PXMTNZQH sits right after <head> on every page (index.html and
-privacy-policy.html). Keep exactly one per page. If you add a new page, copy the block
-marked "Google tag" from index.html into it.
+privacy-policy.html). Keep exactly one per page. Any new page must include the block
+marked "Google tag" copied from index.html.
 
 FILES
 - index.html            The whole website (all text lives here)
 - css/style.css         Colours (top of file), fonts, layout
-- js/main.js            Pop-ups, tools, menu, form behaviour
-- contact.php           Emails enquiries (settings in contact-config.php)
-- contact-config.php    Recipient email and optional SMTP login (keep private)
-- assets/img/           Illustrations (swap for real photos when you have them)
+- js/main.js            Pop-ups, tools, menu, form behaviour, hero typewriter
+- contact.php           Validates and emails enquiries
+- contact-config.sample.php   Template for the private contact-config.php
 - privacy-policy.html   Privacy notice
-- assets/               Logo files and favicon
-- .htaccess, robots.txt, sitemap.xml
-
-UPLOAD TO CPANEL (replaces the old version)
-1. cPanel > File Manager > open the document root (public_html, or the addon
-   domain's folder).
-2. Download a backup of the current files first.
-3. Upload this ZIP into that folder, right-click > Extract, and allow overwriting.
-   The css, js and assets folders and index.html, contact.php etc. must sit
-   directly in the document root (no extra folder).
-4. Hard refresh the site (Ctrl+Shift+R, or clear the phone browser cache).
-   If you still see the old design, cPanel may be caching: wait a few minutes.
-
-PLEASE CHECK THESE FACTS (the site avoids guessing them)
-1. The "What you can ask us about" lists in the five pop-ups are examples.
-   Remove anything the shop does not stock. In index.html search for
-   class="chips" to find them.
-2. Pay-as-you-go: the site says "selected products, subject to eligibility and
-   terms". The steps in "How pay as you go usually works" are general. Edit them
-   to match the real process, deposit and documents (search "payg").
-3. Opening hours and exact shop address are not shown. Add them in the
-   "Visit our shop in Kisumu" block (search "Visit our shop").
-4. WhatsApp number: 0718 227 009. To change it, edit WA_NUMBER at the top of
-   js/main.js and the wa.me/254718227009 links in index.html.
-5. Prices are deliberately not shown (the FAQ explains why). Do not add prices
-   unless someone will keep them up to date.
+- assets/               Logo, favicon, and illustrations (assets/img)
+- .htaccess             HTTPS redirect, security headers, blocks private files
+- robots.txt, sitemap.xml
+- .github/workflows/deploy.yml   The deploy
 
 EDITING TIPS
-- Change wording: edit index.html in cPanel's editor.
-- Change colours: the :root block at the top of css/style.css.
-- Solar calculator appliances/wattages: the "appliances" list in js/main.js.
-- Phone guide specs: the "needs" list in js/main.js.
-- Change the enquiry email: $recipient in contact.php.
+- Wording: index.html. Colours: the :root block at the top of css/style.css.
+- Solar calculator appliances and wattages: the "appliances" list in js/main.js.
+- Phone guide specs: the "needs" list in js/main.js. Hero phrases: "phrases" in js/main.js.
+- WhatsApp number: WA_NUMBER at the top of js/main.js and the wa.me links in index.html.
+- Real photos instead of illustrations: put a JPG (about 1200x900) in assets/img/
+  and change the src in index.html (search for "assets/img/").
+- Blog link: https://samlincsmartsolutions.co.ke/blog (search index.html for "/blog").
 
-EMAIL DELIVERY
-Form emails use PHP mail(). Create info@samlincsmartsolutions.co.ke in cPanel > Email
-Accounts, check cPanel > Email Deliverability (SPF/DKIM), then send a real test
-and check Inbox and Spam. If the host blocks mail(), switch to authenticated
-SMTP with PHPMailer (keep passwords in server-side PHP only).
+FACTS THE SITE DELIBERATELY AVOIDS GUESSING (check with the owner)
+1. The "What you can ask us about" lists in the pop-ups are examples; remove anything
+   the shop does not stock (search index.html for class="chips").
+2. Pay as you go: the wording is general ("selected products, subject to eligibility and
+   terms"). Edit the steps to match the real process, deposit and documents.
+3. Opening hours and exact shop address are not shown. Add them in "Visit our shop".
+4. Prices are not shown on purpose. Do not add prices unless someone will keep them current.
 
-AFTER UPLOAD: TEST CHECKLIST
-[ ] Page looks right on a phone and a computer.
-[ ] Tap each of the 5 product cards: pop-up opens, close button and Esc work.
-[ ] Phone guide and solar calculator update when you tap/add.
+IF A DEPLOY FAILS (red run in the Actions tab)
+- Open the run, then the "deploy" job, then the FTPS step, and read the last lines.
+- Login error: the FTP account or the FTP_PASSWORD secret is wrong. Check the account in
+  cPanel > FTP Accounts, then re-save the secret.
+- Certificate or name error: FTP_SERVER must be the server name on the host's
+  certificate, not the domain's own ftp. name.
+- After fixing, re-run it: Actions > Deploy to live site > Run workflow.
+
+UNDOING A BAD CHANGE
+On GitHub open the merged pull request and click "Revert". That opens a new pull request
+that undoes it. Merge it and the previous version is deployed again.
+
+AFTER EVERY DEPLOY: TEST CHECKLIST
+[ ] Page looks right on a phone and a computer (hard refresh: Ctrl+Shift+R).
+[ ] Each of the 5 product cards opens, and the close button and Esc work.
+[ ] Phone guide and solar calculator respond to taps.
 [ ] WhatsApp buttons open a chat to the right number with a ready message.
 [ ] Phone numbers open the dialler. Email link works.
-[ ] Send a real test message with the form and confirm it arrives.
+[ ] The blog at /blog still loads.
+[ ] Send a real test message with the contact form and confirm it arrives.
 [ ] HTTPS works with no browser warning.

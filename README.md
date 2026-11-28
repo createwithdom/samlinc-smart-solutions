@@ -42,8 +42,14 @@ Open http://localhost:8081. Email will not send locally unless you configure SMT
 WhatsApp fallback, which is expected.
 
 ## Deploy
-Upload the files to the domain's document root in cPanel File Manager (see `docs/DEPLOYMENT.txt`).
-Create `contact-config.php` on the server with the mailbox settings.
+Changes go live automatically. Merging a pull request into `main` runs a GitHub Actions workflow
+(`.github/workflows/deploy.yml`) that uploads the changed files to the host over encrypted FTPS.
+Login details are kept in GitHub Secrets, never in the code.
+
+Workflow: branch, commit, push, open a pull request, squash and merge, then check the live site.
+Private files that exist only on the server (`contact-config.php`, the WordPress blog) are never touched.
+
+Full steps, troubleshooting and the post-deploy checklist are in `docs/DEPLOYMENT.txt`.
 
 ## Notes
 Built for a client; shared here with their permission. Product details, prices and stock are intentionally not hard-coded.
