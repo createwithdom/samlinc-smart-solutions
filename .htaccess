@@ -1,0 +1,23 @@
+# SAMLINC SMART SOLUTIONS - Apache/cPanel configuration
+Options -Indexes
+
+# Enable HTTPS after the domain's SSL certificate is active.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Prevent visitors from opening configuration and documentation files.
+<FilesMatch "^(README|\.htaccess|contact-config\.php|contact-errors\.log)">
+  Require all denied
+</FilesMatch>
+
