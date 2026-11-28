@@ -1,0 +1,11 @@
+# Secrets and server-generated files. NEVER commit these.
+contact-config.php
+contact-errors.log
+.env
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.zip
