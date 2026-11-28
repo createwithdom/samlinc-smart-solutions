@@ -1,0 +1,45 @@
+name: Deploy to live site
+
+# Runs when something is merged/pushed to main, or when started by hand
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never let two deploys run at the same time
+concurrency:
+  group: deploy-live-site
+  cancel-in-progress: false
+
+# The job only needs to read the repository
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Send changed files to the server over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          server-dir: ./
+          # DRY RUN: only reports what would be uploaded. Changed to false once we have checked the report.
+          dry-run: true
+          # Files that live in the repo but must never go to the live server
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .github/**
+            docs/**
+            README.md
+            contact-config.sample.php
+            **/*.zip
