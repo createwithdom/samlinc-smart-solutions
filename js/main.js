@@ -34,7 +34,15 @@
   const onHome = /\/(index\.html)?$/.test(location.pathname);
   if (onHome) $$('[data-home]').forEach(a => a.addEventListener('click', goTop)); // on other pages the logo just goes to "/"
   const toTop = $('#to-top');
-  if (toTop) toTop.addEventListener('click', goTop);
+  if (toTop) {
+    toTop.addEventListener('click', goTop);
+    // The round up-arrow appears once the visitor has scrolled a little, and hides again near the top.
+    const SHOW_AFTER = 400; // pixels scrolled before it appears
+    let ticking = false;
+    const update = () => { toTop.classList.toggle('show', window.scrollY > SHOW_AFTER); ticking = false; };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
 
   /* ---------- Typewriter in the hero ---------- */
   const typed = $('#typed');
